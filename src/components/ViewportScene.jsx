@@ -7,6 +7,12 @@ function supportsWebGL(){
  return webglAvailable;
 }
 const Scene=lazy(()=>import('./Scene.jsx'));
+class SceneBoundary extends React.Component{
+ constructor(props){super(props);this.state={failed:false}}
+ static getDerivedStateFromError(){return {failed:true}}
+ componentDidCatch(){this.props.onFail?.()}
+ render(){return this.state.failed?this.props.fallback:this.props.children}
+}
 export default function ViewportScene(props){
  const ref=useRef(null),[visible,S]=useState(false);
  useEffect(()=>{
@@ -18,6 +24,6 @@ export default function ViewportScene(props){
  useEffect(()=>{if(!visible)return;let available=supportsWebGL();props.onAvailability?.(available);if(!available)props.onFail?.()},[visible]);
  const useScene=visible&&supportsWebGL();
  return <div className={'viewport-scene '+(props.hero?'viewport-hero':'')} ref={ref}>
- {useScene?<Suspense fallback={fallback}><Scene {...props} fallback={fallback}/></Suspense>:fallback}
+ {useScene?<SceneBoundary fallback={fallback} onFail={props.onFail}><Suspense fallback={fallback}><Scene {...props} fallback={fallback}/></Suspense></SceneBoundary>:fallback}
  </div>;
 }
