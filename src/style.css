@@ -62,3 +62,50 @@ footer .brand-image{width:128px;height:43px}
 .workspace-dialog small{display:block;margin-top:12px;color:#aec3c8}.workspace-list{display:grid;gap:10px}.workspace-list article{border:1px solid #42616a;border-radius:8px;padding:14px}
 @media(max-width:1050px){.header .nav{display:none}.header .nav.shown{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--deep);padding:15px;flex-direction:column;align-items:stretch}.header .menu{display:block}.header .head-actions{margin-left:auto}}
 @media(max-width:380px){.header{gap:5px;padding-inline:8px}.header .brand-image{width:92px;height:32px}.header .head-actions{gap:3px}.header .head-actions button{padding:5px;font-size:11px}}
+
+/* Configuration workspace */
+.workspace-dialog.is-dashboard{width:min(1120px,calc(100% - 24px));max-width:none;max-height:92dvh;padding:clamp(18px,3vw,38px);background:#10292f}
+.workbench-dashboard{display:grid;gap:22px;min-width:0}
+.dash-header,.dash-record-head,.dash-footer{display:flex;align-items:start;justify-content:space-between;gap:14px}
+.dash-header h2{font-size:clamp(32px,4.5vw,60px);margin:8px 0}
+.dash-header p,.dash-current p,.dash-empty{color:#b9cdd1}
+.dash-header .mono,.dash-current .mono{color:#d7f238}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dash-stats article,.dash-current,.dash-distribution,.dash-records,.dash-detail{border:1px solid #365760;background:#18363e;border-radius:12px;min-width:0}
+.dash-stats article{display:grid;gap:8px;padding:18px}
+.dash-stats span,.dash-distribution span,.dash-card-select span{font-size:14px;color:#c4d5d8}
+.dash-stats strong{font:700 clamp(25px,3.2vw,43px)/1 var(--display);color:#d7f238;overflow-wrap:anywhere}
+.dash-stats strong small{display:inline;color:#b9cdd1;font:500 16px var(--mono)}
+.dash-current{display:grid;grid-template-columns:minmax(130px, .8fr) minmax(0,1.2fr);align-items:center;gap:18px;padding:16px}
+.dash-current-image{min-width:0;background:radial-gradient(ellipse,#315661,#10292f);border-radius:9px}
+.workbench-dashboard .diagram{display:block;width:100%;height:auto}
+.dash-current h3,.dash-records h3,.dash-distribution h3{font:700 clamp(23px,2.5vw,32px)/1.1 var(--display)}
+.dash-current h3{margin:6px 0}
+.dash-current .actions,.dash-detail .actions{margin-top:12px}
+.dash-content{display:grid;grid-template-columns:minmax(185px,.65fr) minmax(0,1.7fr);gap:14px;align-items:start}
+.dash-distribution,.dash-records,.dash-detail{padding:16px;display:grid;gap:12px}
+.dash-distribution button{text-align:left;display:grid;gap:8px}
+.dash-distribution button span{display:flex;justify-content:space-between;gap:8px}
+.dash-distribution i{display:block;height:6px;background:#10292f;border-radius:8px;overflow:hidden}
+.dash-distribution em{display:block;height:100%;background:#d7f238;border-radius:8px}
+.workspace-dialog .dash-active{outline:2px solid #d7f238}
+.dash-records label{font-size:14px;display:grid;gap:5px}
+.dash-records select,.dash-records input{width:100%;min-width:0;background:#10292f;color:#eaf2f2;border:1px solid #52727b;border-radius:7px;padding:10px}
+.dash-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px}
+.dash-cards article{min-width:0}
+.dash-cards .dash-card-select{width:100%;display:grid;text-align:left;gap:5px;height:100%}
+.dash-card-select strong{color:#d7f238}
+.dash-card-select small{margin:0}
+.dash-selected{outline:2px solid #d7f238;border-radius:8px}
+.dash-empty{padding:14px;border:1px dashed #52727b;border-radius:8px}
+.workspace-dialog .dash-primary{background:#d7f238!important;color:#10292f!important;font-weight:700}
+.dash-error{color:#ffe1b0}
+.dash-footer{align-items:center;border-top:1px solid #365760;padding-top:12px}
+@media(max-width:680px){
+ .workspace-dialog.is-dashboard{width:calc(100% - 12px);max-height:94dvh;padding:14px}
+ .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash-stats article:last-child{grid-column:1/-1}
+ .dash-current,.dash-content{grid-template-columns:1fr}
+ .dash-header h2{font-size:32px}
+ .dash-footer,.dash-record-head{flex-wrap:wrap}
+}
