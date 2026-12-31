@@ -18,6 +18,7 @@ export default function Scene({config,lang=0,hero=false,fallback=null,focusPart=
    const camera=new THREE.PerspectiveCamera(37,1,.05,100);
    camera.position.set(3.4,2.5,4.1);
    controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=1.2;controls.maxDistance=12;controls.target.set(0,.8,0);controls.update();
+   renderer.domElement.style.touchAction=hero?'pan-y':'none';
    const contextLost=e=>{e.preventDefault();setFailed(true);onFail?.()};
    renderer.domElement.addEventListener('webglcontextlost',contextLost);
    const sun=new THREE.DirectionalLight(0xe6faff,3.2);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-4;sun.shadow.camera.right=4;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-4;sun.shadow.bias=-.0004;scene.add(sun);
