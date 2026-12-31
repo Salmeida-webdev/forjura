@@ -1,0 +1,24 @@
+---
+import '../style.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/600.css';
+import '@fontsource/public-sans/700.css';
+import '@fontsource/space-mono/400.css';
+const {title,description,lang='pt-BR',path='/',alternate='/en/',noindex=false}=Astro.props;
+const origin='https://forjura.netlify.app';
+const canonical=origin+path;
+---
+<!doctype html>
+<html lang={lang}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/>
+<link rel="canonical" href={canonical}/>
+<link rel="alternate" hreflang={lang==='en'?'pt-BR':'en'} href={origin+alternate}/>
+<meta name="robots" content={noindex?'noindex,follow':'index,follow'}/>
+<meta property="og:type" content="website"/><meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+<meta property="og:image" content={origin+'/media/station-studio.webp'}/>
+<meta property="og:locale" content={lang==='en'?'en_US':'pt_BR'}/>
+<link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+</head><body><slot/></body></html>

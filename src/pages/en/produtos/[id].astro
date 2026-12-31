@@ -1,0 +1,6 @@
+---
+import ProductPage from '../../../layouts/ProductPage.astro';
+import {models} from '../../../engine.js';
+export function getStaticPaths(){return models.map(m=>({params:{id:m.id}}))}
+---
+<ProductPage id={Astro.params.id} lang={1}/>

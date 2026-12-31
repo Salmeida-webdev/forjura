@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Experience from '../components/Experience.jsx';
+---
+<SiteLayout title="Forjura — Bancadas industriais configuráveis" description="Explore bancadas industriais modulares em 3D, personalize materiais e gere uma proposta estimativa. Projeto demonstrativo." path="/" alternate="/en/">
+ <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Forjura',description:'Catálogo demonstrativo de bancadas industriais configuráveis',url:'https://forjura.netlify.app/'})}/>
+ <Experience client:load />
+</SiteLayout>

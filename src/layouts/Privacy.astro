@@ -1,0 +1,13 @@
+---
+import SiteLayout from './SiteLayout.astro';
+const {lang=0}=Astro.props;
+const base=lang?'/en':'';
+---
+<SiteLayout title={lang?'Forjura — Demonstration privacy':'Forjura — Privacidade demonstrativa'} description={lang?'Privacy information for the Forjura demonstration.':'Informações de privacidade da demonstração Forjura.'} lang={lang?'en':'pt-BR'} path={base+'/privacidade/'} alternate={(lang?'':'/en')+'/privacidade/'}>
+<header class="header"><a class="brand" href={base+'/'}><img class="brand-image" src="/media/logo.webp" alt="Forjura"/></a></header>
+<main class="section"><div class="section-kicker">FORJURA / PRIVACIDADE</div><h1>{lang?'Privacy':'Privacidade'}</h1>
+<p>{lang?'Configurations and recent activity are stored in your browser. Cloud sharing stores the equipment configuration in the demonstration database and creates a reference link. Contact form data stays in the current session and is used to prepare the local PDF or message.':'As configurações e atividades recentes ficam no navegador. O compartilhamento na nuvem salva a configuração do equipamento no banco demonstrativo e cria um link de referência. Os dados do formulário ficam na sessão atual e servem para preparar o PDF ou a mensagem localmente.'}</p>
+<p>{lang?'You can remove saved configurations in the configurator and clear browser storage using your browser settings. Avoid entering sensitive information.':'Você pode excluir configurações salvas no configurador e limpar os dados locais nas opções do navegador. Evite inserir informações sensíveis.'}</p>
+<a class="btn acid" href={base+'/'}>{lang?'Back to Forjura':'Voltar à Forjura'}</a></main>
+<footer><small>DEMO</small><strong>Desenvolvido por LMX Soluções Digitais/Segundo Almeida</strong></footer>
+</SiteLayout>

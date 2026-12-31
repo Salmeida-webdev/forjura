@@ -1,0 +1,22 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import {models,tops,accessories} from '../engine.js';
+const {id,lang=0}=Astro.props;
+const i=models.findIndex(m=>m.id===id),m=models[i];
+const base=lang?'/en':'';
+const path=base+'/produtos/'+id+'/';
+const alt=(lang?'':'/en')+'/produtos/'+id+'/';
+const title=m.name[lang]+' — Forjura';
+const desc=lang?'Explore this modular industrial workbench, its dimensions and available accessories. Demonstration catalog.':'Conheça as dimensões e os acessórios desta bancada industrial modular. Catálogo demonstrativo.';
+---
+<SiteLayout title={title} description={desc} lang={lang?'en':'pt-BR'} path={path} alternate={alt}>
+<header class="header"><a class="brand" href={base+'/'}><img class="brand-image" src="/media/logo.webp" alt="Forjura"/></a><nav class="nav"><a href={base+'/#produtos'}>{lang?'Products':'Produtos'}</a><a href={alt}>{lang?'Português':'English'}</a></nav></header>
+<main class="section detail-page"><div class="section-kicker">FJ / 0{i+1}</div><h1>{m.name[lang]}</h1>
+<div class="split"><img class="detail-image" src={'/media/model-0'+i+'.webp'} alt={m.name[lang]}/><div><h2>{lang?'Technical specification':'Especificação técnica'}</h2>
+<p>{lang?'Width':'Largura'} {m.min[0]}–{m.max[0]} mm</p><p>{lang?'Depth':'Profundidade'} {m.min[1]}–{m.max[1]} mm</p><p>{lang?'Height':'Altura'} {m.min[2]}–{m.max[2]} mm</p>
+<p>{lang?'Worktops, finishes and compatible accessories are configurable.':'Tampos, acabamentos e acessórios compatíveis são configuráveis.'}</p>
+<a class="text-btn" href={"/models/"+id+".glb"} download>{lang?"Download reference GLB":"Baixar modelo de referência GLB"}</a><p></p>
+<a class="btn acid" href={base+'/?modelo='+id+'#configurador'}>{lang?'Configure this model':'Configurar este modelo'} ↗</a></div></div>
+<h2>{lang?'Other models':'Outros modelos'}</h2><div class="filters">{models.filter(x=>x.id!==id).map(x=><a class="btn outline" href={base+'/produtos/'+x.id+'/'}>{x.name[lang]}</a>)}</div>
+</main><footer><a href={base+'/'}><img class="brand-image" src="/media/logo.webp" alt="Forjura"/></a><small>DEMO</small><strong>Desenvolvido por LMX Soluções Digitais/Segundo Almeida</strong></footer>
+</SiteLayout>

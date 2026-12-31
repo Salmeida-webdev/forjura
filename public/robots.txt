@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://forjura.netlify.app/sitemap.xml
