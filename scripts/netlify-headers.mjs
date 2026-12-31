@@ -20,4 +20,4 @@ async function walk(dir){
 }
 await walk(root);
 const policy="default-src 'self'; script-src 'strict-dynamic' "+[...hashes].map(x=>"'"+x+"'").join(' ')+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://forjura-api.treinador-jhonysmariani-941.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
-await writeFile(join(root,'_headers'),'/*\n  Content-Security-Policy: '+policy+'\n');
+await writeFile(join(root,'_headers'),'/*\n  Content-Security-Policy: '+policy+'\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
