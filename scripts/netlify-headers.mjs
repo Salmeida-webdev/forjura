@@ -5,7 +5,9 @@ const root='build-web',hashes=new Set();
 const hash=s=>'sha256-'+createHash('sha256').update(s).digest('base64');
 async function walk(dir){
  for(let e of await readdir(dir,{withFileTypes:true})){
-  let p=join(dir,e.name);if(e.isDirectory()){await walk(p);continue}if(!p.endsWith('.html'))continue;
+  let p=join(dir,e.name);if(e.isDirectory()){await walk(p);continue}
+  if(p.endsWith('.js')||p.endsWith('.mjs')){hashes.add(hash(await readFile(p)));continue}
+  if(!p.endsWith('.html'))continue;
   let html=await readFile(p,'utf8');
   let next=await Promise.all([...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(async m=>{
    if(/type=["']application\/ld\+json["']/i.test(m[1]))return m[0];
